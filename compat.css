@@ -1,0 +1,54 @@
+/* =========================================================
+   compat.css — loaded last. Cross-device / cross-browser polish
+   (iOS Safari, Android Chrome, Firefox, Edge, macOS Safari)
+   ========================================================= */
+
+/* Safari < 18 needs the -webkit- prefix for backdrop-filter */
+.jr-card { -webkit-backdrop-filter: blur(10px); }
+
+/* Mobile browsers: 100vh includes the hidden address bar -> use the small/dynamic viewport */
+@supports (height: 100svh) {
+  .hero, .about, .contact { min-height: 100svh; }
+}
+
+/* iOS Safari zooms the page when a field with font-size < 16px is focused */
+@media (max-width: 900px) {
+  input, textarea, select { font-size: 16px !important; }
+}
+
+/* No 300ms tap delay / double-tap zoom on controls; no grey tap flash */
+a, button, [role="button"], input, textarea, select, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* iPhone notch / home bar in landscape (viewport-fit=cover is on) */
+@supports (padding: max(0px)) {
+  .lamp { left: max(6px, env(safe-area-inset-left)); bottom: env(safe-area-inset-bottom, 0px); }
+  .to-top { right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+  .footer-card-section { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}
+
+
+/* Smooth-scroll is distracting / unsafe for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Touch screens have no hover: keep hover-only lifts from "sticking" after a tap */
+@media (hover: none) {
+  .mb-skill:hover, .contact-card:hover, .contact-info .social-circle:hover { transform: none; }
+}
+
+/* iOS Safari can still pan sideways if a decorative glow pokes past the edge; clip (no scroll container) is safe */
+@supports (overflow: clip) {
+  body { overflow-x: clip; }
+}
+
+/* Tablets (iPad portrait/landscape, small windows): the full desktop nav needs ~1060px,
+   so use the hamburger menu up to 1099px instead of letting links run off-screen. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .navbar-links { display: none !important; }
+  .navbar-mobile-icon { display: flex !important; }
+  .mobile-menu-overlay { display: flex !important; }
+}

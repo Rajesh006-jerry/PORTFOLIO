@@ -1,0 +1,235 @@
+/* =========================================================
+   portfolio-tweaks.css  — loaded last so it wins the cascade
+   1. Hero: bigger / wider PORTFOLIO, smaller MERN subtitle
+   2. Lamp: height driven by the PORTFOLIO word (see .js)
+   3. Contact: "Get in touch" redesign
+   4. Footer card: portrait without border / arch, full image
+   ========================================================= */
+
+/* ---------- 1. HERO ---------- */
+@media (min-width: 768px) {
+  html body .hero .hero-center { left: calc(50% + 64px); }
+  html body .hero .hero-title {
+    font-size: calc((100vw - 172px) / 5.45);
+    letter-spacing: -.02em;
+    padding-right: 0;
+    min-width: 0;
+  }
+  html body .hero .hero-subtitle {
+    font-size: clamp(1.3rem, 2.1vw, 2.2rem);
+    margin-top: .9rem;
+    padding-left: .5rem;
+    letter-spacing: .06em;
+  }
+}
+@media (max-width: 767px) {
+  html body .hero .hero-title { font-size: 17vw; letter-spacing: -.03em; }
+  html body .hero .hero-subtitle,
+  html body .hero .hero-subtitle-bold { font-size: 1rem; letter-spacing: .08em; }
+}
+
+/* Taller PORTFOLIO: the gold word is painted by metallic-paint.js into .mp-hero,
+   so we stretch that layer vertically (grows upward, subtitle stays put). */
+:root { --hero-k: 1.3; }
+html .mp-hero { transform-origin: 50% 100%; transform: scaleY(var(--hero-k)); }
+@media (max-width: 767px) { :root { --hero-k: 1.2; } }
+
+/* ---------- 2. LAMP ---------- */
+/* --lamp-s is set by portfolio-tweaks.js so the lamp's top lines up with the
+   top of the PORTFOLIO letters. Falls back to 1 (original size). */
+html .lamp { transform-origin: left bottom; }
+html .lamp:not(.lamp-ready) { transform: translateY(24px) scale(var(--lamp-s, 1)); }
+html .lamp.lamp-ready { transform: scale(var(--lamp-s, 1)); }
+
+/* ---------- 3. CONTACT ---------- */
+.contact-info { position: relative; }
+.contact-info::before {               /* soft gold glow behind the block */
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -3rem; top: -2rem; width: 26rem; height: 26rem; max-width: 100vw;
+  background: radial-gradient(closest-side, rgba(var(--a-rgb), .20), transparent 72%);
+}
+.contact-kicker {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: .6rem;
+  margin-bottom: .9rem; padding: .4rem 1rem .4rem .8rem; border-radius: 999px;
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--e-accent); background: var(--glass-bg);
+  border: 1px solid var(--glass-border); backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px -12px rgba(var(--a-rgb), .6);
+}
+.contact-kicker i {
+  width: .55rem; height: .55rem; border-radius: 50%; background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: cc-ping 2s ease-out infinite;
+}
+@keyframes cc-ping { to { box-shadow: 0 0 0 .6rem rgba(52, 211, 153, 0); } }
+
+.contact-info .contact-heading { margin-bottom: 1rem; }
+.contact-intro {
+  max-width: 27rem; margin: 0 0 1.5rem; color: var(--text-soft);
+  font-size: 1.02rem; line-height: 1.75; font-weight: 500;
+}
+.contact-details { gap: .8rem; }
+
+.contact-card {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem;
+  padding: .8rem 1.25rem .8rem .85rem; border-radius: 1.2rem; color: var(--e-fg);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, .55);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.contact-card.contact-detail-hide-mobile { display: none; }
+@media (min-width: 768px) { .contact-card.contact-detail-hide-mobile { display: flex; } }
+.contact-card::before {               /* gold edge that grows on hover */
+  content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--gc-gold);
+  transform: scaleY(0); transition: transform .35s ease;
+}
+.contact-card::after {                /* diagonal shine sweep */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+.contact-card:hover, .contact-card:focus-visible {
+  transform: translateY(-4px); border-color: var(--e-accent);
+  box-shadow: 0 22px 44px -18px rgba(var(--a-rgb), .55);
+}
+.contact-card:hover::before, .contact-card:focus-visible::before { transform: scaleY(1); }
+.contact-card:hover::after { transform: translateX(120%); }
+
+.cc-ic {
+  flex: 0 0 auto; width: 3.1rem; height: 3.1rem; display: grid; place-items: center;
+  border-radius: 50%; color: #1a1300; background: var(--gc-gold);
+  box-shadow: 0 8px 20px -6px rgba(var(--a-rgb), .7), inset 0 1px rgba(255, 255, 255, .5);
+  transition: transform .35s ease;
+}
+.cc-ic svg { width: 1.3rem; height: 1.3rem; }
+.contact-card:hover .cc-ic { transform: rotate(-8deg) scale(1.06); }
+.cc-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.contact-card .contact-label { margin: 0 0 .15rem; font-size: .7rem; }
+.contact-card .contact-value { font-size: 1.12rem; overflow-wrap: anywhere; }
+.cc-go {
+  flex: 0 0 auto; font-size: 1.25rem; line-height: 1; color: var(--e-accent);
+  opacity: .55; transition: transform .3s ease, opacity .3s ease;
+}
+.contact-card:hover .cc-go { opacity: 1; transform: translate(3px, -3px); }
+
+.contact-social { margin-top: 1.3rem; }
+.contact-follow { display: flex; align-items: center; gap: .9rem; width: 100%; }
+.contact-follow::after {
+  content: ""; flex: 1; height: 1px; max-width: 14rem;
+  background: linear-gradient(90deg, rgba(var(--a-rgb), .7), transparent);
+}
+.contact-social-icons { gap: 1rem; margin-top: .7rem; margin-bottom: 0; }
+.contact-info .social-circle { width: 3.1rem; height: 3.1rem; background: var(--glass-bg); }
+.contact-info .social-circle .icon-small { width: 1.3rem; height: 1.3rem; transition: color .25s ease; }
+.contact-info .social-circle:hover {
+  background: var(--gc-gold); border-color: transparent; transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 14px 26px -8px rgba(var(--a-rgb), .7);
+}
+.contact-info .social-circle:hover .icon-small { color: #1a1300; }
+
+/* entrance animation (class added by portfolio-tweaks.js) */
+.contact-info.cc-anim .contact-kicker,
+.contact-info.cc-anim .contact-intro,
+.contact-info.cc-anim .contact-card,
+.contact-info.cc-anim .contact-social { opacity: 0; transform: translateY(22px); }
+.contact-info.cc-in .contact-kicker,
+.contact-info.cc-in .contact-intro,
+.contact-info.cc-in .contact-card,
+.contact-info.cc-in .contact-social {
+  opacity: 1; transform: none;
+  transition: opacity .7s ease var(--d, 0s), transform .7s cubic-bezier(.22, 1, .36, 1) var(--d, 0s),
+              border-color .3s ease, box-shadow .3s ease;
+}
+.contact-info.cc-in .contact-intro { --d: .1s; }
+.contact-info.cc-in .contact-card:nth-of-type(1) { --d: .2s; }
+.contact-info.cc-in .contact-card:nth-of-type(2) { --d: .3s; }
+.contact-info.cc-in .contact-social { --d: .4s; }
+.contact-info.cc-in .contact-card:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+@media (max-width: 767px) {
+  .contact-info { align-items: center; text-align: center; }
+  .contact-kicker { align-self: center; }
+  .contact-intro { margin-bottom: 1.25rem; }
+  .contact-info::before { left: 50%; transform: translateX(-50%); }
+  .contact-follow { justify-content: center; }
+  .contact-follow::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-kicker i { animation: none; }
+  .contact-info.cc-anim .contact-kicker, .contact-info.cc-anim .contact-intro,
+  .contact-info.cc-anim .contact-card, .contact-info.cc-anim .contact-social { opacity: 1; transform: none; }
+}
+
+/* light theme: see-through glass instead of white panels (matches dark theme) */
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] .contact-kicker,
+html[data-theme="light"] .contact-info .social-circle,
+html[data-theme="light"] .contact-form-col .contact-form {
+  background: rgba(255, 255, 255, .10);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html[data-theme="light"] .contact-card { box-shadow: 0 14px 34px -22px rgba(60, 70, 90, .35); }
+html[data-theme="light"] .contact-form-col .contact-form { box-shadow: 0 14px 36px -20px rgba(60, 70, 90, .3); }
+html[data-theme="light"] .contact-form-field input,
+html[data-theme="light"] .contact-form-field textarea { background: rgba(255, 255, 255, .25); }
+html[data-theme="light"] .contact-form-field input:focus,
+html[data-theme="light"] .contact-form-field textarea:focus { background: rgba(255, 255, 255, .55); }
+
+/* ---------- 4. FOOTER CARD PORTRAIT ---------- */
+.magic-bento .mb-intro { --mb-pw: clamp(150px, 36%, 236px); } /* JS refines this (see .js) */
+.mb-portrait .mb-arch, .mb-portrait .mb-arch-ring { display: none !important; }
+.mb-portrait img {
+  object-fit: contain !important;       /* whole photo, nothing cropped */
+  object-position: 50% 100% !important;
+  border-radius: 0 !important;
+  border: 0 !important; outline: 0 !important; box-shadow: none !important;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .22));
+}
+@media (min-width: 601px) {
+  html .magic-bento .mb-intro { padding-left: calc(var(--mb-pw) + 44px); }
+  html .magic-bento .mb-portrait { top: 8px; bottom: 18px; left: 22px; }
+  html .magic-bento .mb-intro-copy .mb-name { font-size: clamp(28px, 3.3vw, 46px); }
+  html .magic-bento .mb-intro-copy .mb-role { white-space: nowrap; letter-spacing: .1em; }
+}
+
+/* ---------- 5. FOOTER CARD: MERN skill chips (same card height) ---------- */
+.mb-skills { display: flex; justify-content: center; gap: 12px; align-self: center; margin-top: 10px; }
+.mb-skill {
+  position: relative; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; border: 0;
+  transition: transform .25s ease;
+}
+.mb-skill::before {                      /* multi-colour ring, transparent inside */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 2px;
+  background: conic-gradient(from var(--sb-ang, 0deg), #5227ff, #ff9ffc, #b497cf, #40ffaa, #4079ff, #ffdd58, #ff6b6b, #06b6d4, #5227ff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: sb-spin 6s linear infinite; pointer-events: none;
+}
+.mb-skill:hover { transform: translateY(-2px) scale(1.1); }
+.mb-skill svg { width: 22px; height: 22px; display: block; }
+html:not([data-theme="light"]) .mb-skill svg path[fill="#0A0A0A"] { fill: #eceff4; }
+@media (min-width: 601px) {
+  /* card content fills the whole card: pill ~10px inside the frame, quote ends 10px above the bottom frame */
+  html .magic-bento .mb-intro { padding-top: 22px; padding-bottom: 22px; }
+  html .magic-bento .mb-intro-copy { align-self: stretch; justify-content: space-between; }
+  html .magic-bento .mb-intro-copy .mb-flour { margin: 0; }
+  html .magic-bento .mb-intro-copy .mb-name { margin: 0; line-height: 1.05; }
+  html .magic-bento .mb-intro-copy .mb-role { margin-top: 0; }
+  html .magic-bento .mb-skills { margin-top: 0; }
+  html .magic-bento .mb-intro-copy .mb-quote { margin-top: 0; padding: 14px 22px 18px; }
+  html .magic-bento .mb-intro-copy .mb-quote .mb-q-text { line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) { .mb-skill::before { animation: none; } }
+@media (max-width: 600px) {
+  .mb-skills { margin-top: 6px; }
+  html .magic-bento .mb-intro-copy .mb-quote { margin-top: 8px; padding-top: 10px; padding-bottom: 12px; }
+  html .magic-bento .mb-intro-copy .mb-flour { margin-top: 0; }
+}
+
+/* ---------- 6. FOOTER CARD (mobile): photo centred in the card ---------- */
+@media (max-width: 600px) {
+  html .magic-bento .mb-portrait { align-self: center; margin-left: auto; margin-right: auto; }
+}

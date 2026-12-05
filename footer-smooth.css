@@ -1,0 +1,265 @@
+/* footer-smooth.css
+   Footer cards: same look, but every infinite animation now runs on the GPU
+   (transform / opacity only), so scrolling into the footer never stalls. */
+
+/* ---- 1. rotating gold border: rotate a pre-painted gradient instead of animating a CSS variable ---- */
+.mb-sborder {
+  animation: none !important;
+  background: none !important;
+  overflow: hidden;
+}
+.mb-sborder::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--mb-d, 640px);
+  height: var(--mb-d, 640px);
+  margin: calc(var(--mb-d, 640px) / -2) 0 0 calc(var(--mb-d, 640px) / -2);
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 235deg, rgba(var(--mb-glow-rgb), .28) 290deg, rgba(255, 216, 107, .95) 346deg, #fff6c8 359deg, transparent 360deg);
+  animation: mb-orbit-rot var(--mb-dur, 7s) linear var(--mb-off, 0s) infinite;
+  will-change: transform;
+}
+.mb-sborder.f::before {
+  animation-direction: reverse;
+  animation-duration: calc(var(--mb-dur, 7s) * .9);
+}
+html[data-theme=light] .mb-sborder::before {
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 235deg, rgba(138, 101, 8, .3) 290deg, rgba(184, 134, 11, .95) 346deg, #7a5800 359deg, transparent 360deg);
+}
+@keyframes mb-orbit-rot { to { transform: rotate(360deg); } }
+
+/* ---- 2. golden stars travelling round every card border (positioned by magic-bento.js) ----
+   glow is baked into the background, no live drop-shadow filter */
+.mb-orbit {
+  --orb-glow: rgba(255, 216, 107, .7);
+  display: block !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 26px;
+  height: 26px;
+  offset-path: none !important;
+  animation: none !important;
+  filter: none !important;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23f0c53c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center / 50% 50% no-repeat,
+    radial-gradient(circle, var(--orb-glow) 0, rgba(224, 175, 34, .3) 30%, transparent 68%);
+}
+.mb-orbit.b { width: 18px; height: 18px; }
+/* the extra (+1) star: a little bigger and a richer gold */
+.mb-orbit.c {
+  width: 34px;
+  height: 34px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff1a8'/%3E%3Cstop offset='.55' stop-color='%23ffd54a'/%3E%3Cstop offset='1' stop-color='%23d99a0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center / 46% 46% no-repeat,
+    radial-gradient(circle, rgba(255, 213, 74, .85) 0, rgba(224, 175, 34, .34) 28%, transparent 66%);
+}
+.mb-orbit.on { opacity: 1; }
+html[data-theme=light] .mb-orbit { --orb-glow: rgba(184, 134, 11, .6); filter: none !important; }
+html[data-theme=light] .mb-orbit.c {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6dc7a'/%3E%3Cstop offset='.55' stop-color='%23d9a521'/%3E%3Cstop offset='1' stop-color='%23946a06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center / 46% 46% no-repeat,
+    radial-gradient(circle, rgba(184, 134, 11, .6) 0, rgba(181, 128, 16, .24) 28%, transparent 66%);
+}
+
+/* twinkles: baked glow instead of a filter on every sparkle */
+.mb-sp,
+html[data-theme=light] .mb-sp {
+  filter: none !important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0c53c' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E") center / 62% 62% no-repeat,
+    radial-gradient(circle, rgba(224, 175, 34, .5) 0, transparent 66%);
+}
+
+/* ---- 3. animations that used to repaint every frame -> opacity / scale (GPU only) ---- */
+.mb-dia {
+  box-shadow: 0 0 8px 2px rgba(224, 175, 34, .5);
+  animation-name: mb-dia2 !important;
+}
+@keyframes mb-dia2 {
+  0%, 100% { opacity: .55; scale: .85; }
+  50% { opacity: 1; scale: 1.2; }
+}
+
+.mb-avail i {
+  position: relative;
+  animation: none !important;
+  box-shadow: none !important;
+}
+.mb-avail i::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: mb-ping2 2s ease-out infinite;
+}
+@keyframes mb-ping2 {
+  0% { transform: scale(1); opacity: .55; }
+  70%, 100% { transform: scale(2.5); opacity: 0; }
+}
+
+.mb-scan { animation-name: mb-scanline2 !important; }
+@keyframes mb-scanline2 {
+  from { transform: translateY(0); }
+  to { transform: translateY(96px); }
+}
+
+.mb-rays, .mb-deco-rings { will-change: transform; }
+
+/* ---- 4. phones / tablets: gold text stays gold but stops re-painting every frame ---- */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .mb-eyebrow, .mb-name, .mb-big, .mb-q-text em {
+    animation: none !important;
+    background-position: 38% 0 !important;
+  }
+  .mb-rays { width: 340px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-orbit { display: none !important; }
+  .mb-sborder::before, .mb-dia, .mb-avail i::after, .mb-scan { animation: none !important; }
+}
+
+/* ---- 5. phones: fewer always-moving layers, no 3D card transform ----
+   border sweep + travelling stars + a few twinkles stay animated; big decorative spinners go still */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .mb-card {
+    transform: scale(var(--mb-press, 1));
+    will-change: auto;
+  }
+  .mb-rays, .mb-deco-rings, .mb-dia, .mb-role em {
+    animation: none !important;
+    will-change: auto;
+  }
+  .mb-dia { opacity: .9; }
+  .mb-role em { opacity: .85; }
+  .mb-seal, .mb-badge { will-change: auto; }
+}
+
+
+/* ================= v3: phones - smoother footer ================= */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  /* a card that is off screen releases its big rotating-border layer and its stars
+     (magic-bento.js toggles .mb-live); they come back just before the card scrolls in */
+  .mb-card:not(.mb-live) .mb-sborder::before,
+  .mb-card:not(.mb-live) .mb-orbit,
+  .mb-card:not(.mb-live) .mb-sp { visibility: hidden; will-change: auto; }
+
+  /* seal: the pulsing glow re-blurred a drop-shadow on every frame - bake a soft static glow
+     instead and keep the gentle float (transform only) */
+  .mb-seal {
+    animation: mb-float 5.5s ease-in-out infinite !important;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .4)) drop-shadow(0 0 8px rgba(224, 175, 34, .34));
+  }
+
+  /* intro sheen: a moving blend-mode layer forces the whole card to re-composite each frame */
+  .mb-intro:before { mix-blend-mode: normal !important; opacity: .5; }
+
+  /* keep the many small layers cheap */
+  .mb-sp, .mb-orbit { contain: strict; }
+}
+
+
+/* ================= v4: no card shake, no shimmer repaint (laptop + phone) ================= */
+/* the cards never tilt, shift or squish: no 3D transform at all */
+.mb-card, html .magic-bento .mb-card {
+  transform: none !important;
+  will-change: auto !important;
+}
+/* gold text shimmer animated background-position with background-clip:text, which repaints on
+   the main thread every frame (this was the main footer stutter). Same gold, held still. */
+.mb-eyebrow, .mb-name, .mb-big, .mb-q-text em {
+  animation: none !important;
+  background-position: 38% 0 !important;
+}
+/* hover lift on rows used a bouncy spring: make it a plain, calm ease */
+.mb-row, .mb-btn { transition-timing-function: ease-out !important; }
+
+
+/* ================= v5: transparent glass cards + no footer lag ================= */
+
+/* --- soft static colour behind the cards, so the glass has something to be see-through to --- */
+html:not([data-theme=light]) .footer-card-section {
+  background:
+    radial-gradient(ellipse 46% 40% at 10% 14%, rgba(224, 175, 34, .26), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 92% 34%, rgba(82, 39, 255, .20), transparent 70%),
+    radial-gradient(ellipse 50% 38% at 30% 96%, rgba(64, 255, 170, .09), transparent 70%),
+    radial-gradient(ellipse 44% 36% at 88% 92%, rgba(224, 175, 34, .16), transparent 70%),
+    var(--foot-bg);
+}
+
+/* --- glass card: translucent fill, bright rim, soft inner sheen.
+   Done with plain gradients (no backdrop-filter): the glass look without a live blur,
+   so it costs nothing while the stars and borders animate. --- */
+.magic-bento {
+  --mb-surface: linear-gradient(145deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .05) 45%, rgba(255, 255, 255, .03) 100%);
+  --mb-tile: linear-gradient(180deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .05));
+  --mb-tile-edge: rgba(255, 255, 255, .14);
+  --mb-tile-hl: rgba(255, 255, 255, .22);
+  --mb-well: rgba(255, 255, 255, .07);
+  --mb-edge: rgba(255, 255, 255, .20);
+  --mb-highlight: rgba(255, 255, 255, .38);
+  --mb-shadow: 0 24px 48px -26px rgba(0, 0, 0, .75), 0 8px 18px -12px rgba(0, 0, 0, .5);
+}
+.mb-card {
+  background: var(--mb-surface) !important;
+}
+/* glossy sheen across the top-left of every card (static) */
+.mb-card::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .06) 22%, transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, .10), transparent 30%);
+}
+.mb-rim {
+  box-shadow: inset 0 0 0 1px var(--mb-edge), inset 0 1px 0 var(--mb-highlight), inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+/* the intro card had its own opaque-ish glow fills: keep the glow, let the glass show through */
+.mb-intro {
+  background:
+    radial-gradient(circle at 17% 48%, rgba(var(--mb-glow-rgb), .14), transparent 46%),
+    radial-gradient(circle at 100% 100%, rgba(var(--mb-glow-rgb), .09), transparent 44%) !important;
+}
+.mb-quote { --mb-quote-bg: rgba(255, 255, 255, .05); }
+
+/* light theme: frosted white glass */
+html[data-theme=light] .magic-bento {
+  --mb-surface: linear-gradient(145deg, rgba(255, 255, 255, .70) 0%, rgba(255, 255, 255, .42) 55%, rgba(255, 246, 220, .38) 100%);
+  --mb-tile: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 250, 235, .5));
+  --mb-edge: rgba(181, 128, 16, .30);
+  --mb-highlight: rgba(255, 255, 255, .95);
+}
+html[data-theme=light] .mb-card::before {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, .25) 24%, transparent 46%),
+    radial-gradient(circle at 100% 0%, rgba(224, 175, 34, .14), transparent 45%);
+}
+html[data-theme=light] .mb-intro {
+  background:
+    radial-gradient(circle at 17% 48%, rgba(224, 175, 34, .22), transparent 48%),
+    radial-gradient(circle at 100% 100%, rgba(181, 128, 16, .14), transparent 46%) !important;
+}
+
+/* --- footer lag: nothing here repaints on every frame any more --- */
+/* the hover spotlight / glow needs a mouse; it only caused repaints while a finger scrolled over it */
+@media (hover: none), (pointer: coarse) {
+  .mb-light, .mb-border { display: none !important; }
+  .mb-card { box-shadow: var(--mb-shadow) !important; }
+  .mb-lattice { -webkit-mask: none; mask: none; opacity: .5; }
+}
+/* hover glow shadow changed on every pointer move: keep the shadow still */
+.mb-card, html .magic-bento .mb-card { box-shadow: var(--mb-shadow) !important; }
+.mb-card:focus-visible { box-shadow: var(--mb-shadow), 0 0 0 2px rgba(var(--mb-glow-rgb), .6) !important; }
+/* each card gets its own compositing layer so a repaint in one never touches the others */
+.mb-cell { contain: layout; }
